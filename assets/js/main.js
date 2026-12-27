@@ -171,6 +171,44 @@
     items.forEach(function (el) { el.classList.add("in"); });
   }
 
+  /* ---------- 10. فيديوهات الخلفية ---------- */
+  document.querySelectorAll(".arch video").forEach(function (v) {
+    v.muted = true;
+    var p = v.play();
+    if (p && p.catch) p.catch(function () {});
+  });
+
+  /* ---------- 11. فيديوهات الآراء ---------- */
+  var reels = Array.prototype.slice.call(document.querySelectorAll("[data-reel]"));
+  reels.forEach(function (fig) {
+    var v = fig.querySelector("video");
+    if (!v) return;
+    fig.addEventListener("click", function () {
+      if (!v.paused) {
+        v.pause();
+        fig.classList.remove("playing");
+        return;
+      }
+      reels.forEach(function (other) {
+        if (other === fig) return;
+        var ov = other.querySelector("video");
+        if (ov && !ov.paused) { ov.pause(); other.classList.remove("playing"); }
+      });
+      v.muted = false;
+      var p = v.play();
+      if (p && p.catch) {
+        p.catch(function () {
+          v.muted = true;
+          var p2 = v.play();
+          if (p2 && p2.catch) p2.catch(function () {});
+        });
+      }
+      fig.classList.add("playing");
+    });
+    v.addEventListener("pause", function () { fig.classList.remove("playing"); });
+    v.addEventListener("play", function () { fig.classList.add("playing"); });
+  });
+
   /* ---------- 10. صورة ناقصة ---------- */
   document.querySelectorAll("img").forEach(function (img) {
     img.addEventListener("error", function () {
