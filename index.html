@@ -57,7 +57,7 @@ brand.latin: BEAUTY CENTER · ACADEMY
 nav.center: المركز
 nav.academy: الأكاديمية
 nav.services: الخدمات
-nav.gallery: أعمالنا
+nav.gallery: فيديوهات
 nav.voices: آراء
 nav.contact: تواصل
 # زرار الهيدر
@@ -153,17 +153,17 @@ w3.desc: نفس المكان ونفس المعايير: جلسة للعميلة�
 w4.title: رأي حقيقي
 w4.desc: أكتر من ١٠ آراء بالفيديو، من عميلات ومتدربات، على صفحتنا.
 
-# ===== أعمالنا =====
-gallery.eyebrow: أعمالنا
-gallery.title: من شغلنا
-gallery.sub: حواجب وتاتو ومكياج، ومن كواليس التدريب.
-# وصف كل صورة (بيظهر لقارئ الشاشة ولجوجل، مش مكتوب على الصفحة)
-g1.alt: تفاصيل حواجب مرسومة شعر بشعر
-g2.alt: جلسة تاتو تجميلي
-g3.alt: مكياج مناسبات
-g4.alt: تدريب داخل الأكاديمية
-g5.alt: تفاصيل قريبة من الشغل
-g6.alt: من داخل المركز
+# ===== آراء بالفيديو =====
+gallery.eyebrow: آراء
+gallery.title: آراء بالفيديو
+gallery.sub: ستة من آراء عميلاتنا ومتدرباتنا، زي ما قالوها بنفسهم.
+# الفيديوهات في assets/vid، وده وصف كل واحد (بيظهر لقارئ الشاشة، مش مكتوب على الصفحة)
+g1.alt: رأي من عميلة
+g2.alt: رأي من عميلة
+g3.alt: رأي من عميلة
+g4.alt: رأي من عميلة
+g5.alt: رأي من متدربة
+g6.alt: رأي من عميلة
 
 # ===== آراء =====
 voices.eyebrow: آراء
@@ -242,7 +242,7 @@ footer.credit: القاهرة، مصر
       <a href="#center" data-t="nav.center">المركز</a>
       <a href="#academy" data-t="nav.academy">الأكاديمية</a>
       <a href="#services" data-t="nav.services">الخدمات</a>
-      <a href="#gallery" data-t="nav.gallery">أعمالنا</a>
+      <a href="#gallery" data-t="nav.gallery">فيديوهات</a>
       <a href="#voices" data-t="nav.voices">آراء</a>
       <a href="#contact" data-t="nav.contact">تواصل</a>
     </nav>
@@ -276,8 +276,9 @@ footer.credit: القاهرة، مصر
       </div>
       <div class="hero-figure reveal" style="--d:120ms">
         <span class="ring" aria-hidden="true"></span>
-        <figure class="arch">
-          <img src="assets/img/hero.jpg" alt="من داخل مركز د. مها رزق" width="1200" height="1600">
+        <figure class="arch arch--video">
+          <video class="bg-video" src="assets/vid/hero.mp4" poster="assets/img/hero.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
+          <span class="arch-scrim" aria-hidden="true"></span>
         </figure>
         <div class="hero-badge">
           <span class="num" data-t="hero.badgeNum">١١</span>
@@ -378,8 +379,9 @@ footer.credit: القاهرة، مصر
         <p class="academy-note reveal" style="--d:240ms;margin-top:18px;font-size:13px;color:rgba(246,239,233,.5)" data-t="academy.note">مواعيد الكورسات ومدة كل برنامج بتتعلن على صفحتنا.</p>
       </div>
       <div class="academy-figure reveal" style="--d:120ms">
-        <figure class="arch arch--dark">
-          <img src="assets/img/academy.jpg" alt="تدريب داخل أكاديمية د. مها رزق" width="1100" height="1375" loading="lazy">
+        <figure class="arch arch--dark arch--video">
+          <video class="bg-video" src="assets/vid/academy.mp4" poster="assets/img/academy.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
+          <span class="arch-scrim arch-scrim--dark" aria-hidden="true"></span>
         </figure>
       </div>
     </div>
@@ -421,17 +423,35 @@ footer.credit: القاهرة، مصر
   <section class="section gallery" id="gallery">
     <div class="wrap">
       <div class="sec-head reveal">
-        <p class="eyebrow"><span class="latin">04</span><span data-t="gallery.eyebrow">أعمالنا</span></p>
-        <h2 data-t="gallery.title">من شغلنا</h2>
-        <p class="lead" data-t="gallery.sub">حواجب وتاتو ومكياج، ومن كواليس التدريب.</p>
+        <p class="eyebrow"><span class="latin">04</span><span data-t="gallery.eyebrow">آراء</span></p>
+        <h2 data-t="gallery.title">آراء بالفيديو</h2>
+        <p class="lead" data-t="gallery.sub">ستة من آراء عميلاتنا ومتدرباتنا، زي ما قالوها بنفسهم.</p>
       </div>
-      <div class="gallery-grid">
-        <figure class="gal reveal"><img src="assets/img/g1.jpg" width="1000" height="1250" data-t-alt="g1.alt" alt="تفاصيل حواجب مرسومة شعر بشعر" loading="lazy"><figcaption>حواجب</figcaption></figure>
-        <figure class="gal reveal" style="--d:80ms"><img src="assets/img/g2.jpg" width="1000" height="1250" data-t-alt="g2.alt" alt="جلسة تاتو تجميلي" loading="lazy"><figcaption>تاتو</figcaption></figure>
-        <figure class="gal reveal" style="--d:160ms"><img src="assets/img/g3.jpg" width="1000" height="1250" data-t-alt="g3.alt" alt="مكياج مناسبات" loading="lazy"><figcaption>مكياج</figcaption></figure>
-        <figure class="gal reveal"><img src="assets/img/g4.jpg" width="1000" height="1250" data-t-alt="g4.alt" alt="تدريب داخل الأكاديمية" loading="lazy"><figcaption>من الأكاديمية</figcaption></figure>
-        <figure class="gal reveal" style="--d:80ms"><img src="assets/img/g5.jpg" width="1000" height="1250" data-t-alt="g5.alt" alt="تفاصيل قريبة من الشغل" loading="lazy"><figcaption>تفاصيل</figcaption></figure>
-        <figure class="gal reveal" style="--d:160ms"><img src="assets/img/g6.jpg" width="1000" height="1250" data-t-alt="g6.alt" alt="من داخل المركز" loading="lazy"><figcaption>من المركز</figcaption></figure>
+      <div class="reel-grid">
+        <figure class="reel reveal" data-reel>
+          <video src="assets/vid/v1.mp4" poster="assets/img/g1.jpg" muted loop playsinline preload="metadata" aria-label="رأي من عميلة"></video>
+          <button class="reel-play" type="button" aria-label="شغّلي الفيديو"><svg viewBox="0 0 16 18" fill="currentColor" aria-hidden="true"><path d="M15 8.1L2.6.2A1 1 0 0 0 1 1.1v15.8a1 1 0 0 0 1.6.9L15 9.9a1 1 0 0 0 0-1.8z"/></svg></button>
+        </figure>
+        <figure class="reel reveal" style="--d:60ms" data-reel>
+          <video src="assets/vid/v2.mp4" poster="assets/img/g2.jpg" muted loop playsinline preload="metadata" aria-label="رأي من عميلة"></video>
+          <button class="reel-play" type="button" aria-label="شغّلي الفيديو"><svg viewBox="0 0 16 18" fill="currentColor" aria-hidden="true"><path d="M15 8.1L2.6.2A1 1 0 0 0 1 1.1v15.8a1 1 0 0 0 1.6.9L15 9.9a1 1 0 0 0 0-1.8z"/></svg></button>
+        </figure>
+        <figure class="reel reveal" style="--d:120ms" data-reel>
+          <video src="assets/vid/v3.mp4" poster="assets/img/g3.jpg" muted loop playsinline preload="metadata" aria-label="رأي من عميلة"></video>
+          <button class="reel-play" type="button" aria-label="شغّلي الفيديو"><svg viewBox="0 0 16 18" fill="currentColor" aria-hidden="true"><path d="M15 8.1L2.6.2A1 1 0 0 0 1 1.1v15.8a1 1 0 0 0 1.6.9L15 9.9a1 1 0 0 0 0-1.8z"/></svg></button>
+        </figure>
+        <figure class="reel reveal" style="--d:180ms" data-reel>
+          <video src="assets/vid/v4.mp4" poster="assets/img/g4.jpg" muted loop playsinline preload="metadata" aria-label="رأي من عميلة"></video>
+          <button class="reel-play" type="button" aria-label="شغّلي الفيديو"><svg viewBox="0 0 16 18" fill="currentColor" aria-hidden="true"><path d="M15 8.1L2.6.2A1 1 0 0 0 1 1.1v15.8a1 1 0 0 0 1.6.9L15 9.9a1 1 0 0 0 0-1.8z"/></svg></button>
+        </figure>
+        <figure class="reel reveal" style="--d:240ms" data-reel>
+          <video src="assets/vid/v5.mp4" poster="assets/img/g5.jpg" muted loop playsinline preload="metadata" aria-label="رأي من متدربة"></video>
+          <button class="reel-play" type="button" aria-label="شغّلي الفيديو"><svg viewBox="0 0 16 18" fill="currentColor" aria-hidden="true"><path d="M15 8.1L2.6.2A1 1 0 0 0 1 1.1v15.8a1 1 0 0 0 1.6.9L15 9.9a1 1 0 0 0 0-1.8z"/></svg></button>
+        </figure>
+        <figure class="reel reveal" style="--d:300ms" data-reel>
+          <video src="assets/vid/v6.mp4" poster="assets/img/g6.jpg" muted loop playsinline preload="metadata" aria-label="رأي من عميلة"></video>
+          <button class="reel-play" type="button" aria-label="شغّلي الفيديو"><svg viewBox="0 0 16 18" fill="currentColor" aria-hidden="true"><path d="M15 8.1L2.6.2A1 1 0 0 0 1 1.1v15.8a1 1 0 0 0 1.6.9L15 9.9a1 1 0 0 0 0-1.8z"/></svg></button>
+        </figure>
       </div>
     </div>
   </section>
